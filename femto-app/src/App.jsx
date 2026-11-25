@@ -1,7 +1,9 @@
 // function Header() {
 //  return(
 
-import EmployeeList from "./Components/Employee";
+import Mapping from "./Components/Mapping";
+
+// import EmployeeList from "./Components/Employee";
 
 
 
@@ -131,7 +133,8 @@ function App(){
 {/* <Greeeting/> */}
 {/* <Registration/> */}
 {/* <Login/> */}
-<EmployeeList/>
+{/* <EmployeeList/> */}
+<Mapping/>
 </div>
 
   );
