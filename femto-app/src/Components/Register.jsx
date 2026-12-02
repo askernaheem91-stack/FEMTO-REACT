@@ -1,75 +1,61 @@
 import React, { useState } from "react";
 
-function Register({ onLogin }) {
-  const [isLogin, setIsLogin] = useState(false);
-
+function Registration({ onRegister }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleRegister(e) {
+  const handleRegister = (e) => {
     e.preventDefault();
 
-    const user = { name, email, phone, password };
+    if (!name || !email || !phone || !password) {
+      alert("Please fill all the fields");
+      return;
+    }
+
+    const user = {
+      name,
+      email,
+      phone,
+      password,
+    };
 
     localStorage.setItem("user", JSON.stringify(user));
 
     alert("Registration Successful!");
-    setIsLogin(true);
-  }
 
-  function handleLogin(e) {
-    e.preventDefault();
-
-    const savedUser = JSON.parse(localStorage.getItem("user"));
-
-    if (
-      savedUser &&
-      savedUser.email === email &&
-      savedUser.password === password
-    ) {
-      onLogin(savedUser);
-    } else {
-      alert("Invalid Email or Password");
-    }
-  }
+    onRegister();
+  };
 
   return (
     <div>
-      <h1>{isLogin ? "Login Form" : "Register Form"}</h1>
+      <h1>Registration Form</h1>
 
-      <form onSubmit={isLogin ? handleLogin : handleRegister}>
-        {!isLogin && (
-          <>
-            <input
-              type="text"
-              placeholder="Enter Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
+      <form onSubmit={handleRegister}>
+        <input
+          type="text"
+          placeholder="Enter Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
 
-            <br /><br />
-
-            <input
-              type="tel"
-              placeholder="Enter Phone"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              required
-            />
-
-            <br /><br />
-          </>
-        )}
+        <br /><br />
 
         <input
           type="email"
           placeholder="Enter Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          required
+        />
+
+        <br /><br />
+
+        <input
+          type="tel"
+          placeholder="Enter Phone"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
         />
 
         <br /><br />
@@ -79,25 +65,14 @@ function Register({ onLogin }) {
           placeholder="Enter Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          required
         />
 
         <br /><br />
 
-        <button type="submit">
-          {isLogin ? "Login" : "Register"}
-        </button>
+        <button type="submit">Register</button>
       </form>
-
-      <br />
-
-      <button onClick={() => setIsLogin(!isLogin)}>
-        {isLogin
-          ? "Create New Account"
-          : "Already have an account? Login"}
-      </button>
     </div>
   );
 }
 
-export default Register;
+export default Registration;

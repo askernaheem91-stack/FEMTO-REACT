@@ -8,7 +8,6 @@ function Registration() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
 
-    // Store submitted details
     const [user, setUser] = useState(null);
 
     function handleSubmit(e) {
@@ -27,7 +26,6 @@ function Registration() {
             alert("Passwords do not match");
         }
         else {
-            // Store form data
             setUser({
                 name: name,
                 email: email
@@ -82,7 +80,6 @@ function Registration() {
 
             </form>
 
-            {/* Display submitted result */}
 
             {user && (
                 <div>
@@ -100,4 +97,4 @@ function Registration() {
     );
 }
 
-export default Registration;
+export default Registration-form;
